@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afara Initiative – Video Prep Template</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #faf9f6;
+    --accent: #c0392b;
+    --accent-light: #f8e8e6;
+    --muted: #6b7280;
+    --border: #e5e2dc;
+    --green: #27ae60;
+    --green-light: #e8f8ef;
+    --blue: #2980b9;
+    --blue-light: #e8f0f8;
+    --amber: #d4a017;
+    --amber-light: #fdf6e3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    padding: 0;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 32px;
+  }
+
+  /* Header */
+  .header {
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    letter-spacing: -0.5px;
+    font-weight: 400;
+  }
+
+  .badge {
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 6px 14px;
+    border-radius: 2px;
+  }
+
+  .candidate-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Tips banner */
+  .tips-banner {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 20px 24px;
+    border-radius: 6px;
+    margin-bottom: 32px;
+  }
+
+  .tips-banner h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    opacity: 0.7;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+    font-size: 13.5px;
+  }
+
+  .tips-grid span {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .tips-grid span::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Question blocks */
+  .question-block {
+    margin-bottom: 28px;
+    page-break-inside: avoid;
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .q-number {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .q1 .q-number { background: var(--accent-light); color: var(--accent); }
+  .q2 .q-number { background: var(--blue-light); color: var(--blue); }
+  .q3 .q-number { background: var(--green-light); color: var(--green); }
+  .q4 .q-number { background: var(--amber-light); color: var(--amber); }
+
+  .q-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    flex: 1;
+  }
+
+  .q-time {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .q1 .q-time { background: var(--accent-light); color: var(--accent); }
+  .q2 .q-time { background: var(--blue-light); color: var(--blue); }
+  .q3 .q-time { background: var(--green-light); color: var(--green); }
+  .q4 .q-time { background: var(--amber-light); color: var(--amber); }
+
+  /* Prompt sections */
+  .prompt-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .structure-points {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .s-point {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .s-point .num {
+    font-weight: 700;
+    font-size: 11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--ink);
+  }
+
+  /* Writing areas */
+  .write-area {
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .write-area label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .write-box {
+    width: 100%;
+    min-height: 70px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    resize: vertical;
+    background: white;
+    color: var(--ink);
+    transition: border-color 0.2s;
+  }
+
+  .write-box:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+
+  .write-box::placeholder {
+    color: #c0bdb5;
+    font-style: italic;
+  }
+
+  .write-box.tall { min-height: 100px; }
+
+  /* Script preview */
+  .script-section {
+    background: #f5f4f0;
+    border-left: 3px solid var(--ink);
+    padding: 16px 20px;
+    margin-top: 12px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .script-section label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .script-section textarea {
+    width: 100%;
+    min-height: 120px;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    resize: vertical;
+    color: var(--ink);
+  }
+
+  .script-section textarea:focus { outline: none; }
+  .script-section textarea::placeholder { color: #b0ada5; font-style: italic; }
+
+  /* Word count */
+  .word-count {
+    text-align: right;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .print-btn {
+    background: var(--ink);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+  }
+
+  .print-btn:hover { opacity: 0.85; }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0 20px;
+  }
+
+  /* Timer */
+  .practice-timer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+
+  .timer-display {
+    font-family: 'DM Sans', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    min-width: 56px;
+    text-align: center;
+  }
+
+  .timer-btn {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    padding: 4px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--ink);
+  }
+
+  .timer-btn:hover { background: var(--ink); color: white; }
+
+  .timer-label {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  @media print {
+    .print-btn { display: none; }
+    .practice-timer { display: none; }
+    body { padding: 0; }
+    .page { padding: 24px; }
+    .write-box, .script-section textarea {
+      border-color: #ccc;
+      min-height: 100px;
+    }
+    .script-section textarea { min-height: 140px; }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 24px 16px; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .header-top { flex-direction: column; gap: 8px; }
+    .q-header { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <h1>Afara Initiative — Video Prep</h1>
+        <div class="candidate-name">Mariam Lawal Adeola</div>
+        <div class="meta">Microbiology · Round II Video Submission</div>
+      </div>
+      <span class="badge">Practice Draft</span>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-banner">
+    <h3>Before you record</h3>
+    <div class="tips-grid">
+      <span>Look directly into the camera, not the screen</span>
+      <span>No props, slides, effects, or text overlays</span>
+      <span>Record only on the Afara portal</span>
+      <span>You cannot re-record — practise first</span>
+      <span>Keep answers within the time limit</span>
+      <span>Speak naturally — don't memorise word-for-word</span>
+    </div>
+  </div>
+
+  <!-- Q1: INTRODUCTION -->
+  <div class="question-block q1">
+    <div class="q-header">
+      <div class="q-number">1</div>
+      <div class="q-title">Introduce Yourself</div>
+      <div class="q-time">30 sec</div>
+    </div>
+    <div class="prompt-label">Cover these points</div>
+    <div class="structure-points">
+      <div class="s-point"><span class="num">1</span> Your name and where you're from</div>
+      <div class="s-point"><span class="num">2</span> What you study (Microbiology) and where</div>
+      <div class="s-point"><span class="num">3</span> One line on what drives you / your passion</div>
+    </div>
+    <div class="write-area">
+      <label>Draft your key talking points</label>
+      <textarea class="write-box" placeholder="e.g. My name is Mariam Lawal Adeola. I'm a Microbiology student at… I'm passionate about…" oninput="updateCount(this)"></textarea>
+      <div class="word-count">0 words</div>
+    </div>
+    <div class="script-section">
+      <label>Full practice script (≈ 60–80 words for 30s)</label>
+      <textarea placeholder="Write out how you'd say it naturally. Read it aloud and time yourself." oninput="updateCount(this)"></textarea>
+      <div class="word-count">0 words</div>
+    </div>
+    <div class="practice-timer">
+      <span class="timer-label">Practice timer</span>
+      <span class="timer-display" id="timer1">0:30</span>
+      <button class="timer-btn" onclick="toggleTimer('timer1', 30)">Start</button>
+      <button class="timer-btn" onclick="resetTimer('timer1', 30)">Reset</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Q2: DECISION WITHOUT INFO -->
+  <div class="question-block q2">
+    <div class="q-header">
+      <div class="q-number">2</div>
+      <div class="q-title">A Decision You Made Without Full Information</div>
+      <div class="q-time">2 min</div>
+    </div>
+    <div class="prompt-label">Suggested structure</div>
+    <div class="structure-points">
+      <div class="s-point"><span class="num">1</span> The situation — why was the decision unclear?</div>
+      <div class="s-point"><span class="num">2</span> Options you considered — what made it hard?</div>
+      <div class="s-point"><span class="num">3</span> How you reasoned through it (risks, trade-offs)</div>
+      <div class="s-point"><span class="num">4</span> What you decided and what you learnt</div>
+    </div>
+    <div class="write-area">
+      <label>What situation will you talk about?</label>
+      <textarea class="write-box" placeholder="Briefly note the real-life situation you'll use…" oninput="updateCount(this)"></textarea>
+      <div class="word-count">0 words</div>
+    </div>
+    <div class="write-area">
+      <label>Key points for each part</label>
+      <textarea class="write-box tall" placeholder="1. Situation: …&#10;2. Options: …&#10;3. Reasoning: …&#10;4. Outcome & lesson: …" oninput="updateCount(this)"></textarea>
+      <div class="word-count">0 words</div>
+    </div>
+    <div class="script-section">
+      <label>Full practice script (≈ 240–300 words for 2 min)</label>
+      <textarea placeholder="Write it conversationally. You want to sound like you're telling a story, not reading an essay." oninput="updateCount(this)"></textarea>
+      <div class="word-count">0 words</div>
+    </div>
+    <div class="practice-timer">
+      <span class="timer-label">Practice timer</span>
+      <span class="timer-display" id="timer2">2:00</span>
+      <button class="timer-btn" onclick="toggleTimer('timer2', 120)">Start</button>
+      <button class="timer-btn" onclick="resetTimer('timer2', 120)">Reset</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Q3: INITIATIVE -->
+  <div class="question-block q3">
+    <div class="q-header">
+      <div class="q-number">3</div>
+      <div class="q-title">Something You Took Initiative On</div>
+      <div class="q-time">2 min</div>
+    </div>
+    <div class="prompt-label">Suggested structure</div>
+    <div class="structure-points">
+      <div class="s-point"><span class="num">1</span> The situation or opportunity you spotted</div>
+      <div class="s-point"><span class="num">2</span> What motivated you to act</div>
+      <div class="s-point"><span class="num">3</span> What you did and challenges you faced</div>
+      <div class="s-point"><span class="num">4</span> The result and what you learnt</div>
+    </div>
+    <div class="write-area">
+      <label>What initiative will you talk about?</label>
+      <textarea class="write-box" placeholder="A project you started, a problem you solved, a gap you filled…" oninput="updateCount(this)"></textarea>
+      <div class="word-count">0 words</div>
+    </div>
+    <div class="write-area">
+      <label>Key points for each part</label>
+      <textarea class="write-box tall" placeholder="1. Situation: …&#10;2. Motivation: …&#10;3. Action & challenges: …&#10;4. Result & lesson: …" oninput="updateCount(this)"></textarea>
+      <div class="word-count">0 words</div>
+    </div>
+    <div class="script-section">
+      <label>Full practice script (≈ 240–300 words for 2 min)</label>
+      <textarea placeholder="Tell the story. Start with what you noticed, then why you cared, then what you did." oninput="updateCount(this)"></textarea>
+      <div class="word-count">0 words</div>
+    </div>
+    <div class="practice-timer">
+      <span class="timer-label">Practice timer</span>
+      <span class="timer-display" id="timer3">2:00</span>
+      <button class="timer-btn" onclick="toggleTimer('timer3', 120)">Start</button>
+      <button class="timer-btn" onclick="resetTimer('timer3', 120)">Reset</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Q4: DEEP THINKING -->
+  <div class="question-block q4">
+    <div class="q-header">
+      <div class="q-number">4</div>
+      <div class="q-title">Something You've Been Thinking Deeply About</div>
+      <div class="q-time">2 min</div>
+    </div>
+    <div class="prompt-label">Suggested structure</div>
+    <div class="structure-points">
+      <div class="s-point"><span class="num">1</span> The idea, problem, or question</div>
+      <div class="s-point"><span class="num">2</span> Why it matters to you (or broadly)</div>
+      <div class="s-point"><span class="num">3</span> How your thinking has evolved</div>
+      <div class="s-point"><span class="num">4</span> Where it's leading you — questions or actions</div>
+    </div>
+    <div class="write-area">
+      <label>What topic will you talk about?</label>
+      <textarea class="write-box" placeholder="A microbiology problem? A social issue? Something at the intersection of science and your community?" oninput="updateCount(this)"></textarea>
+      <div class="word-count">0 words</div>
+    </div>
+    <div class="write-area">
+      <label>Key points for each part</label>
+      <textarea class="write-box tall" placeholder="1. The idea: …&#10;2. Why it matters: …&#10;3. How my thinking has changed: …&#10;4. Where it's leading me: …" oninput="updateCount(this)"></textarea>
+      <div class="word-count">0 words</div>
+    </div>
+    <div class="script-section">
+      <label>Full practice script (≈ 240–300 words for 2 min)</label>
+      <textarea placeholder="This is your chance to show intellectual curiosity. Be genuine — talk about what truly excites or bothers you." oninput="updateCount(this)"></textarea>
+      <div class="word-count">0 words</div>
+    </div>
+    <div class="practice-timer">
+      <span class="timer-label">Practice timer</span>
+      <span class="timer-display" id="timer4">2:00</span>
+      <button class="timer-btn" onclick="toggleTimer('timer4', 120)">Start</button>
+      <button class="timer-btn" onclick="resetTimer('timer4', 120)">Reset</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-note">
+      Fill in your talking points → write the script → practise aloud → time yourself → repeat.<br>
+      Technical issues? Email <strong>programs@theafarainitiative.org</strong>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print Template</button>
+  </div>
+
+</div>
+
+<script>
+  // Word counter
+  function updateCount(el) {
+    const counter = el.parentElement.querySelector('.word-count') || el.nextElementSibling;
+    const words = el.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+    if (counter && counter.classList.contains('word-count')) {
+      counter.textContent = words + ' word' + (words !== 1 ? 's' : '');
+    }
+  }
+
+  // Timers
+  const timers = {};
+
+  function toggleTimer(id, maxSec) {
+    if (timers[id] && timers[id].running) {
+      clearInterval(timers[id].interval);
+      timers[id].running = false;
+    } else {
+      if (!timers[id]) {
+        timers[id] = { remaining: maxSec, running: false, maxSec };
+      }
+      timers[id].running = true;
+      timers[id].interval = setInterval(() => {
+        timers[id].remaining--;
+        const el = document.getElementById(id);
+        if (timers[id].remaining <= 0) {
+          clearInterval(timers[id].interval);
+          timers[id].running = false;
+          el.textContent = "0:00";
+          el.style.color = 'var(--accent)';
+        } else {
+          const m = Math.floor(timers[id].remaining / 60);
+          const s = String(timers[id].remaining % 60).padStart(2, '0');
+          el.textContent = m + ':' + s;
+          if (timers[id].remaining <= 10) el.style.color = 'var(--accent)';
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer(id, maxSec) {
+    if (timers[id]) {
+      clearInterval(timers[id].interval);
+      timers[id].running = false;
+      timers[id].remaining = maxSec;
+    }
+    const el = document.getElementById(id);
+    const m = Math.floor(maxSec / 60);
+    const s = String(maxSec % 60).padStart(2, '0');
+    el.textContent = m + ':' + s;
+    el.style.color = '';
+  }
+</script>
+</body>
+</html>
